@@ -1,6 +1,6 @@
-# MiniRover 6 ruedas
+# MiniRover de seis ruedas
 
-Prototipo de vehículo robótico de seis ruedas controlado por Bluetooth mediante dos placas Arduino comunicadas por I2C (arquitectura maestro-esclavo), programado en Arduino IDE.
+Un teléfono envía por Bluetooth las órdenes de movimiento del vehículo. El Arduino Nano controla las ruedas delanteras y transmite instrucciones al Arduino Uno por el bus I2C.
 
 <p align="center">
   <img src="./assets/minirover.jpg" alt="Prototipo MiniRover de seis ruedas" width="560">
@@ -14,15 +14,15 @@ Prototipo de vehículo robótico de seis ruedas controlado por Bluetooth mediant
 
 ## Mi participación
 
-En este proyecto me encargué de la parte electrónica: conexión de etapas de potencia, alimentación, bus I2C y programación de ambos microcontroladores en Arduino IDE.
+Conecté las etapas de potencia y la alimentación del vehículo. También programé ambas placas en Arduino IDE y configuré la comunicación por I2C.
 
 ## Diagrama de armado
 
-El shield L293D está diseñado para montarse directamente encima del **Arduino UNO**, encajando sus pines sobre todos los encabezados de la placa; por eso en el diagrama el UNO queda oculto debajo del L293D.
+El shield L293D está diseñado para montarse directamente encima del **Arduino UNO**, encajando sus pines sobre todos los encabezados de la placa. Por eso en el diagrama el UNO queda oculto debajo del L293D.
 
 ![Diagrama de armado del MiniRover](./assets/armado.jpg)
 
-## Arquitectura maestro-esclavo (I2C)
+## Comunicación entre las placas
 
 | Placa | Rol | Controlador | Motores que maneja | Pines / dirección |
 | :--- | :--- | :--- | :--- | :--- |
@@ -44,7 +44,7 @@ La comunicación entre el módulo Bluetooth **HC-06** y el Arduino Nano corre po
 ## Estructura del repositorio
 
 ```text
-minirover/
+mini-rover/
 ├── NANO/
 │   └── NANO.ino        # Código maestro (Bluetooth HC-06 + I2C + L9110)
 ├── UNO/
